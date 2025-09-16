@@ -28,83 +28,110 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnLimpiar = new Button();
-            lblNombre = new Label();
-            txtCaja = new TextBox();
-            BtnAgregar = new Button();
-            label1 = new Label();
+            btnCancelar = new Button();
+            lblUsuario = new Label();
+            txtContraseña = new TextBox();
+            BtnAceptar = new Button();
+            lblContraseña = new Label();
             label2 = new Label();
+            txtUsuario = new TextBox();
+            cmbModulo = new ComboBox();
             SuspendLayout();
             // 
-            // btnLimpiar
+            // btnCancelar
             // 
-            btnLimpiar.Font = new Font("Segoe UI", 16F);
-            btnLimpiar.Location = new Point(249, 181);
-            btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.Size = new Size(104, 39);
-            btnLimpiar.TabIndex = 0;
-            btnLimpiar.Text = "Limpiar";
-            btnLimpiar.UseVisualStyleBackColor = true;
+            btnCancelar.Font = new Font("Segoe UI", 16F);
+            btnCancelar.Location = new Point(290, 230);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(104, 39);
+            btnCancelar.TabIndex = 0;
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
-            // lblNombre
+            // lblUsuario
             // 
-            lblNombre.AutoSize = true;
-            lblNombre.Font = new Font("Segoe UI", 16F);
-            lblNombre.Location = new Point(147, 73);
-            lblNombre.Name = "lblNombre";
-            lblNombre.Size = new Size(86, 30);
-            lblNombre.TabIndex = 1;
-            lblNombre.Text = "Usuario";
+            lblUsuario.AutoSize = true;
+            lblUsuario.Font = new Font("Segoe UI", 16F);
+            lblUsuario.Location = new Point(48, 64);
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Size = new Size(86, 30);
+            lblUsuario.TabIndex = 1;
+            lblUsuario.Text = "Usuario";
             // 
-            // txtCaja
+            // txtContraseña
             // 
-            txtCaja.Font = new Font("Segoe UI", 16F);
-            txtCaja.Location = new Point(186, 122);
-            txtCaja.Name = "txtCaja";
-            txtCaja.Size = new Size(100, 36);
-            txtCaja.TabIndex = 2;
+            txtContraseña.Enabled = false;
+            txtContraseña.Font = new Font("Segoe UI", 12F);
+            txtContraseña.Location = new Point(176, 112);
+            txtContraseña.Name = "txtContraseña";
+            txtContraseña.PasswordChar = '•';
+            txtContraseña.Size = new Size(163, 29);
+            txtContraseña.TabIndex = 2;
+            txtContraseña.TextChanged += txtContraseña_TextChanged;
             // 
-            // BtnAgregar
+            // BtnAceptar
             // 
-            BtnAgregar.Font = new Font("Segoe UI", 16F);
-            BtnAgregar.Location = new Point(115, 181);
-            BtnAgregar.Name = "BtnAgregar";
-            BtnAgregar.Size = new Size(110, 38);
-            BtnAgregar.TabIndex = 3;
-            BtnAgregar.Text = "Agregar";
-            BtnAgregar.UseVisualStyleBackColor = true;
+            BtnAceptar.Font = new Font("Segoe UI", 16F);
+            BtnAceptar.Location = new Point(146, 230);
+            BtnAceptar.Name = "BtnAceptar";
+            BtnAceptar.Size = new Size(110, 38);
+            BtnAceptar.TabIndex = 3;
+            BtnAceptar.Text = "Aceptar";
+            BtnAceptar.UseVisualStyleBackColor = true;
+            BtnAceptar.Click += BtnAceptar_Click;
             // 
-            // label1
+            // lblContraseña
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 16F);
-            label1.Location = new Point(249, 64);
-            label1.Name = "label1";
-            label1.Size = new Size(86, 30);
-            label1.TabIndex = 1;
-            label1.Text = "Usuario";
+            lblContraseña.AutoSize = true;
+            lblContraseña.Font = new Font("Segoe UI", 16F);
+            lblContraseña.Location = new Point(48, 115);
+            lblContraseña.Name = "lblContraseña";
+            lblContraseña.Size = new Size(122, 30);
+            lblContraseña.TabIndex = 1;
+            lblContraseña.Text = "Contraseña";
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 16F);
-            label2.Location = new Point(362, 82);
+            label2.Location = new Point(48, 162);
             label2.Name = "label2";
-            label2.Size = new Size(86, 30);
+            label2.Size = new Size(89, 30);
             label2.TabIndex = 1;
-            label2.Text = "Usuario";
+            label2.Text = "Módulo";
+            // 
+            // txtUsuario
+            // 
+            txtUsuario.Font = new Font("Segoe UI", 12F);
+            txtUsuario.Location = new Point(172, 64);
+            txtUsuario.Name = "txtUsuario";
+            txtUsuario.Size = new Size(163, 29);
+            txtUsuario.TabIndex = 2;
+            txtUsuario.TextChanged += txtUsuario_TextChanged;
+            // 
+            // cmbModulo
+            // 
+            cmbModulo.FormattingEnabled = true;
+            cmbModulo.Items.AddRange(new object[] { "ADM", "SIST", "COM ", "VTA" });
+            cmbModulo.Location = new Point(172, 169);
+            cmbModulo.Name = "cmbModulo";
+            cmbModulo.Size = new Size(167, 23);
+            cmbModulo.TabIndex = 4;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(548, 317);
-            Controls.Add(BtnAgregar);
-            Controls.Add(txtCaja);
+            ClientSize = new Size(450, 313);
+            Controls.Add(cmbModulo);
+            Controls.Add(BtnAceptar);
+            Controls.Add(txtUsuario);
+            Controls.Add(txtContraseña);
             Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(lblNombre);
-            Controls.Add(btnLimpiar);
+            Controls.Add(lblContraseña);
+            Controls.Add(lblUsuario);
+            Controls.Add(btnCancelar);
             Name = "Form1";
             Text = "Login";
             Load += Form1_Load;
@@ -114,11 +141,13 @@
 
         #endregion
 
-        private Button btnLimpiar;
-        private Label lblNombre;
-        private TextBox txtCaja;
-        private Button BtnAgregar;
-        private Label label1;
+        private Button btnCancelar;
+        private Label lblUsuario;
+        private TextBox txtContraseña;
+        private Button BtnAceptar;
+        private Label lblContraseña;
         private Label label2;
+        private TextBox txtUsuario;
+        private ComboBox cmbModulo;
     }
 }
